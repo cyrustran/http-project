@@ -10,6 +10,11 @@
     <!-- Site header with the main menu (same on every page) -->
     <header id="site-header">
         <h1>HTTP: The Language of the Web</h1>
+        <!-- Menu toggle for small screens (Milestone 3). It is a hidden checkbox plus a label,
+             so the menu opens and closes with CSS only, no JavaScript needed.
+             On screens 600px and wider the CSS hides the button and always shows the menu. -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Show or hide the site menu">
+        <label for="menu-toggle" class="menu-button" aria-hidden="true"><span class="menu-icon"></span> Menu</label>
         <nav id="main-nav">
             <a href="index.html">Home</a>
             <a href="fundamentals.html" class="active">Fundamentals</a>
@@ -92,94 +97,100 @@ Cache-Control: max-age=3600
 
         <h3>Status codes</h3>
         <p>Status codes are grouped by their first digit:</p>
-        <table>
-            <tr>
-                <th>Group</th>
-                <th>Meaning</th>
-                <th>Common examples</th>
-            </tr>
-            <tr>
-                <td>1xx</td>
-                <td>Informational</td>
-                <td>100 Continue, 103 Early Hints</td>
-            </tr>
-            <tr>
-                <td>2xx</td>
-                <td>Success</td>
-                <td>200 OK, 201 Created, 204 No Content</td>
-            </tr>
-            <tr>
-                <td>3xx</td>
-                <td>Redirection</td>
-                <td>301 Moved Permanently, 302 Found, 304 Not Modified</td>
-            </tr>
-            <tr>
-                <td>4xx</td>
-                <td>Client error</td>
-                <td>400 Bad Request, 403 Forbidden, 404 Not Found, 429 Too Many Requests</td>
-            </tr>
-            <tr>
-                <td>5xx</td>
-                <td>Server error</td>
-                <td>500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable</td>
-            </tr>
-        </table>
+        <!-- Scroll box: on narrow screens the table scrolls sideways instead of breaking the page layout -->
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+                <table>
+                <tr>
+                    <th>Group</th>
+                    <th>Meaning</th>
+                    <th>Common examples</th>
+                </tr>
+                <tr>
+                    <td>1xx</td>
+                    <td>Informational</td>
+                    <td>100 Continue, 103 Early Hints</td>
+                </tr>
+                <tr>
+                    <td>2xx</td>
+                    <td>Success</td>
+                    <td>200 OK, 201 Created, 204 No Content</td>
+                </tr>
+                <tr>
+                    <td>3xx</td>
+                    <td>Redirection</td>
+                    <td>301 Moved Permanently, 302 Found, 304 Not Modified</td>
+                </tr>
+                <tr>
+                    <td>4xx</td>
+                    <td>Client error</td>
+                    <td>400 Bad Request, 403 Forbidden, 404 Not Found, 429 Too Many Requests</td>
+                </tr>
+                <tr>
+                    <td>5xx</td>
+                    <td>Server error</td>
+                    <td>500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable</td>
+                </tr>
+            </table>
+        </div>
         <p class="note">Fun fact: there is a joke status code, 418 "I'm a teapot", from an April
             Fools' document published in 1998 (RFC 2324).</p>
 
         <!-- Methods section -->
         <h2>HTTP Methods</h2>
         <p>A method tells the server what action the client wants.</p>
-        <table>
-            <tr>
-                <th>Method</th>
-                <th>What it does</th>
-                <th>Safe?</th>
-                <th>Idempotent?</th>
-            </tr>
-            <tr>
-                <td>GET</td>
-                <td>Retrieve a resource</td>
-                <td>Yes</td>
-                <td>Yes</td>
-            </tr>
-            <tr>
-                <td>HEAD</td>
-                <td>Like GET, but only returns the headers</td>
-                <td>Yes</td>
-                <td>Yes</td>
-            </tr>
-            <tr>
-                <td>POST</td>
-                <td>Send data to be processed, like a form</td>
-                <td>No</td>
-                <td>No</td>
-            </tr>
-            <tr>
-                <td>PUT</td>
-                <td>Replace a resource with the data sent</td>
-                <td>No</td>
-                <td>Yes</td>
-            </tr>
-            <tr>
-                <td>PATCH</td>
-                <td>Change part of a resource</td>
-                <td>No</td>
-                <td>No</td>
-            </tr>
-            <tr>
-                <td>DELETE</td>
-                <td>Remove a resource</td>
-                <td>No</td>
-                <td>Yes</td>
-            </tr>
-            <tr>
-                <td>OPTIONS</td>
-                <td>Ask which methods the server allows</td>
-                <td>Yes</td>
-                <td>Yes</td>
-            </tr>
-        </table>
+        <!-- Scroll box: on narrow screens the table scrolls sideways instead of breaking the page layout -->
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+                <table>
+                <tr>
+                    <th>Method</th>
+                    <th>What it does</th>
+                    <th>Safe?</th>
+                    <th>Idempotent?</th>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>Retrieve a resource</td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>HEAD</td>
+                    <td>Like GET, but only returns the headers</td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>Send data to be processed, like a form</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>PUT</td>
+                    <td>Replace a resource with the data sent</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>PATCH</td>
+                    <td>Change part of a resource</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td>
+                    <td>Remove a resource</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>OPTIONS</td>
+                    <td>Ask which methods the server allows</td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                </tr>
+            </table>
+        </div>
         <p><strong>Safe</strong> means the method only reads data and should not change anything on
             the server. <strong>Idempotent</strong> means sending the same request many times has
             the same effect as sending it once. This is why a browser can safely retry a GET but

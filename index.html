@@ -10,6 +10,11 @@
     <!-- Site header with the main menu (same on every page) -->
     <header id="site-header">
         <h1>HTTP: The Language of the Web</h1>
+        <!-- Menu toggle for small screens (Milestone 3). It is a hidden checkbox plus a label,
+             so the menu opens and closes with CSS only, no JavaScript needed.
+             On screens 600px and wider the CSS hides the button and always shows the menu. -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Show or hide the site menu">
+        <label for="menu-toggle" class="menu-button" aria-hidden="true"><span class="menu-icon"></span> Menu</label>
         <nav id="main-nav">
             <a href="index.html" class="active">Home</a>
             <a href="fundamentals.html">Fundamentals</a>

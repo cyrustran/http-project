@@ -12,6 +12,11 @@
     <!-- Site header with the main menu (same on every page) -->
     <header id="site-header">
         <h1>HTTP: The Language of the Web</h1>
+        <!-- Menu toggle for small screens (Milestone 3). It is a hidden checkbox plus a label,
+             so the menu opens and closes with CSS only, no JavaScript needed.
+             On screens 600px and wider the CSS hides the button and always shows the menu. -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Show or hide the site menu">
+        <label for="menu-toggle" class="menu-button" aria-hidden="true"><span class="menu-icon"></span> Menu</label>
         <nav id="main-nav">
             <a href="index.html">Home</a>
             <a href="fundamentals.html">Fundamentals</a>
@@ -50,19 +55,22 @@
                 submitted automatically.</p>
 
             <h3>Question by question</h3>
-            <table class="result-table">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Your answer</th>
-                        <th>Correct answer</th>
-                        <th>Result</th>
-                        <th>Score</th>
-                    </tr>
-                </thead>
-                <!-- Rows are added here by quiz.js -->
-                <tbody id="result-rows"></tbody>
-            </table>
+            <!-- Scroll box: on narrow screens the table scrolls sideways instead of breaking the page layout -->
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+                    <table class="result-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Your answer</th>
+                            <th>Correct answer</th>
+                            <th>Result</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <!-- Rows are added here by quiz.js -->
+                    <tbody id="result-rows"></tbody>
+                </table>
+            </div>
         </section>
 
         <!-- Rules and start button, shown before the quiz begins -->
@@ -96,8 +104,9 @@
                 <fieldset class="question" id="q1-block">
                     <legend><span class="q-num">1</span> Fill in the blank</legend>
                     <p>A server replies with status code
+                        <!-- inputmode="numeric" opens the number keypad on phones -->
                         <input type="text" name="q1" class="blank" aria-label="Question 1 answer"
-                            autocomplete="off" maxlength="10">
+                            autocomplete="off" maxlength="10" inputmode="numeric">
                         when the requested page cannot be found.</p>
                     <p class="feedback"></p>
                 </fieldset>
@@ -129,12 +138,14 @@
                     <p class="feedback"></p>
                 </fieldset>
 
-                <!-- Question 4: fill in the blank -->
+                <!-- Question 4: fill in the blank.
+                     autocorrect/spellcheck are off so a phone keyboard does not change "GET" or "QUIC" -->
                 <fieldset class="question" id="q4-block">
                     <legend><span class="q-num">4</span> Fill in the blank</legend>
                     <p>The
                         <input type="text" name="q4" class="blank" aria-label="Question 4 answer"
-                            autocomplete="off" maxlength="10">
+                            autocomplete="off" maxlength="10"
+                            autocapitalize="off" autocorrect="off" spellcheck="false">
                         method asks the server to send back a resource without changing anything
                         on the server.</p>
                     <p class="feedback"></p>
@@ -187,7 +198,8 @@
                     <legend><span class="q-num">8</span> Fill in the blank</legend>
                     <p>HTTP/3 runs on a newer transport protocol called
                         <input type="text" name="q8" class="blank" aria-label="Question 8 answer"
-                            autocomplete="off" maxlength="10">,
+                            autocomplete="off" maxlength="10"
+                            autocapitalize="off" autocorrect="off" spellcheck="false">,
                         which is built on top of UDP.</p>
                     <p class="feedback"></p>
                 </fieldset>

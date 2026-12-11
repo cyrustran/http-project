@@ -50,7 +50,8 @@ var timer = null;      // holds the setInterval so we can stop it later
 
 // how many seconds since Start was clicked (max 600)
 function getSecondsUsed() {
-    var seconds = Math.round((Date.now() - startTime) / 1000);
+    // Math.floor (not round) so the quiz never ends half a second early
+    var seconds = Math.floor((Date.now() - startTime) / 1000);
     if (seconds > timeLimit) {
         seconds = timeLimit;
     }
@@ -243,9 +244,13 @@ function addRow(number, yourAnswer, correctAnswer, resultWord, scoreText, rowCla
     row.className = rowClass;
 
     var cells = [number, yourAnswer, correctAnswer, resultWord, scoreText];
+    // column names, saved on each cell as data-label. On phones the CSS hides the
+    // table header and shows these labels inside each cell instead (card layout).
+    var labels = ["Question", "Your answer", "Correct answer", "Result", "Score"];
     for (var i = 0; i < cells.length; i++) {
         var td = document.createElement("td");
         td.textContent = cells[i];
+        td.setAttribute("data-label", labels[i]);
         row.appendChild(td);
     }
 
@@ -317,6 +322,15 @@ function resetQuiz() {
 // ===== Connect the buttons to the functions =====
 startBtn.addEventListener("click", startQuiz);
 resetBtn.addEventListener("click", resetQuiz);
+
+// Pressing Enter inside a fill-in-the-blank box would normally submit the
+// whole form. This is easy to do by accident (especially on a phone keyboard,
+// where Enter is the "Go" key), so Enter is ignored in those boxes.
+form.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && event.target.classList.contains("blank")) {
+        event.preventDefault();
+    }
+});
 
 form.addEventListener("submit", function (event) {
     event.preventDefault();   // stops the page from reloading when the form is submitted

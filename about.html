@@ -10,6 +10,11 @@
     <!-- Site header with the main menu (same on every page) -->
     <header id="site-header">
         <h1>HTTP: The Language of the Web</h1>
+        <!-- Menu toggle for small screens (Milestone 3). It is a hidden checkbox plus a label,
+             so the menu opens and closes with CSS only, no JavaScript needed.
+             On screens 600px and wider the CSS hides the button and always shows the menu. -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Show or hide the site menu">
+        <label for="menu-toggle" class="menu-button" aria-hidden="true"><span class="menu-icon"></span> Menu</label>
         <nav id="main-nav">
             <a href="index.html">Home</a>
             <a href="fundamentals.html">Fundamentals</a>
@@ -67,24 +72,27 @@
         <p>This website was built for the IT 3203 Web Development class project. It extends my
             Assignment 1 research on HTTP into a website made with HTML, CSS and JavaScript.</p>
         <p>The project has three milestones:</p>
-        <table>
-            <tr>
-                <th>Milestone</th>
-                <th>Goal</th>
-            </tr>
-            <tr>
-                <td>1</td>
-                <td>Build the basic informational site with HTML and CSS</td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td>Add a JavaScript quiz so visitors can test what they learned about HTTP</td>
-            </tr>
-            <tr>
-                <td>3</td>
-                <td>Make the site responsive for phones and tablets and finish the research</td>
-            </tr>
-        </table>
+        <!-- Scroll box: on narrow screens the table scrolls sideways instead of breaking the page layout -->
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+                <table>
+                <tr>
+                    <th>Milestone</th>
+                    <th>Goal</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Build the basic informational site with HTML and CSS</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Add a JavaScript quiz so visitors can test what they learned about HTTP</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Make the site responsive for phones and tablets and finish the research</td>
+                </tr>
+            </table>
+        </div>
     </main>
 
     <!-- Footer with the class project note -->
